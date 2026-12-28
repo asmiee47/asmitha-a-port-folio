@@ -6,7 +6,7 @@
  *   - certifications, project links
  */
 
-import portraitAsset from "@/assets/asmitha_portrait.jpg.asset.json";
+import portraitAsset from "@/assets/asmitha_cutout.webp.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export type Project = {
@@ -35,7 +35,7 @@ export const profile = {
    * Portrait shown in the hero arch. `cutout: true` means the background is already
    * removed, so the head may rise above the arch; `false` crops the photo inside the arch.
    */
-  photo: { url: portraitAsset.url, width: 880, height: 1100, cutout: false } as {
+  photo: { url: portraitAsset.url, width: 880, height: 1100, cutout: true } as {
     url: string;
     width: number;
     height: number;
