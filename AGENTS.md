@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio content (text, links, skills, projects) lives in `src/data/portfolio.ts`; components in `src/components/portfolio/` only render it. Why: the owner edits content in one file.
+- Optional content is `null` or an empty list in the data file and the component leaves the element out. Why: nothing on the page may be a placeholder or invented.
