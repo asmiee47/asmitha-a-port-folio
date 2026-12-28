@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title">
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-28">
-        <p className="font-mono text-sm text-primary">
+        <p className="font-mono text-sm text-coral">
           {profile.role} <span aria-hidden="true">/</span> {profile.focus}
         </p>
         <h1

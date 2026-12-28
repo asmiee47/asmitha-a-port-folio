@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon } from "./icons";
 import { Reveal, Section } from "./Section";
 
 const rowLinkClass =
-  "inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-primary sm:text-base";
+  "inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-coral sm:text-base";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -34,7 +34,7 @@ export function Contact() {
         <ul className="mt-8 max-w-2xl divide-y divide-border rounded-lg border border-border bg-card">
           <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4">
             <a href={`mailto:${profile.email}`} className={rowLinkClass}>
-              <Mail className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              <Mail className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
               <span className="truncate">{profile.email}</span>
             </a>
             <Button variant="outline" size="sm" onClick={copyEmail} aria-label="Copy email address">
@@ -48,7 +48,7 @@ export function Contact() {
           {profile.linkedin && (
             <li className="px-5 py-4">
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className={rowLinkClass}>
-                <LinkedinIcon className="size-5 shrink-0 text-primary" />
+                <LinkedinIcon className="size-5 shrink-0 text-muted-foreground" />
                 LinkedIn
               </a>
             </li>
@@ -56,7 +56,7 @@ export function Contact() {
           {profile.github && (
             <li className="px-5 py-4">
               <a href={profile.github} target="_blank" rel="noreferrer" className={rowLinkClass}>
-                <GithubIcon className="size-5 shrink-0 text-primary" />
+                <GithubIcon className="size-5 shrink-0 text-muted-foreground" />
                 GitHub
               </a>
             </li>

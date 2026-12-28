@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 import { GithubIcon } from "./icons";
 import { Reveal, Section, TagList } from "./Section";
 
-const labelClass = "font-mono text-xs uppercase tracking-wider text-primary";
+const labelClass = "font-mono text-xs uppercase tracking-wider text-coral";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-200 hover:border-primary/50 hover:shadow-md motion-safe:hover:-translate-y-0.5 sm:p-7">
+    <article className="flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-200 hover:border-primary hover:shadow-md motion-safe:hover:-translate-y-0.5 sm:p-7">
       <header>
         <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
         {project.tagline && <p className="text-sm text-muted-foreground">{project.tagline}</p>}
@@ -48,7 +48,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-coral hover:underline"
               >
                 <GithubIcon className="size-4" />
                 Code
@@ -59,7 +59,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.live}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-coral hover:underline"
               >
                 <ExternalLink className="size-4" aria-hidden="true" />
                 Live site

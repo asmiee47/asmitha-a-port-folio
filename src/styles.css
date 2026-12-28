@@ -60,50 +60,64 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-link: var(--ink-link);
   --color-ring-offset-background: var(--background);
 }
 
-/* Light: bg #FAFAF9, surface #FFFFFF, text #0F172A, muted #475569, accent #0F766E, border #E2E8F0 */
+/*
+ * Palette. Aqua (--primary) is a fill only: buttons, tags, markers, always with
+ * --primary-foreground (#0A0A0A) text. Coral (--coral) is for links, small labels
+ * and hover states. Dark fills use --ink with --ink-foreground text and --ink-link links.
+ *
+ * Light: bg #FAF6EF, surface #FFFFFF, text #0A0A0A, muted #4A4A4A,
+ *        primary #85CED1, coral #A8432C, border #E8E0D2
+ */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.9848 0.0013 106.42);
-  --foreground: oklch(0.2077 0.0398 265.75);
+  --background: oklch(0.9743 0.0102 81.80);
+  --foreground: oklch(0.1448 0.0000 89.88);
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.5109 0.0861 186.39);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.9683 0.0069 247.9);
+  --primary: oklch(0.8047 0.0729 199.12);
+  --primary-foreground: oklch(0.1448 0.0000 89.88);
+  --coral: oklch(0.5156 0.1384 34.28);
+  --ink: oklch(0.1448 0.0000 89.88);
+  --ink-foreground: oklch(0.9653 0.0102 81.80);
+  --ink-link: oklch(0.7489 0.1215 33.75);
+  --secondary: oklch(0.9092 0.0207 81.78);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.9683 0.0069 247.9);
-  --muted-foreground: oklch(0.4455 0.0374 257.28);
-  --accent: oklch(0.9683 0.0069 247.9);
+  --muted: oklch(0.9092 0.0207 81.78);
+  --muted-foreground: oklch(0.4091 0.0000 89.88);
+  --accent: oklch(0.9092 0.0207 81.78);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.5054 0.1905 27.52);
+  --destructive: var(--coral);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9288 0.0126 255.51);
-  --input: oklch(0.9288 0.0126 255.51);
-  --ring: oklch(0.5109 0.0861 186.39);
+  --border: oklch(0.9092 0.0207 81.78);
+  --input: oklch(0.9092 0.0207 81.78);
+  --ring: var(--foreground);
 }
 
-/* Dark: bg #0B1120, surface #111A2E, text #E2E8F0, muted #94A3B8, accent #2DD4BF, border #1E293B */
+/* Dark: bg #0A0A0A, surface #151515, text #F7F3EC, muted #B8B2A8,
+         primary #85CED1, coral #F0907A, border #2A2A2A */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.1802 0.0325 266.62);
-  --foreground: oklch(0.9288 0.0126 255.51);
-  --card: oklch(0.2204 0.0416 264.83);
-  --primary: oklch(0.7845 0.1325 181.91);
-  --primary-foreground: oklch(0.1802 0.0325 266.62);
-  --secondary: oklch(0.2795 0.0368 260.03);
-  --muted: oklch(0.2795 0.0368 260.03);
-  --muted-foreground: oklch(0.7107 0.0351 256.79);
-  --accent: oklch(0.2795 0.0368 260.03);
-  --destructive: oklch(0.7106 0.1661 22.22);
-  --destructive-foreground: oklch(0.1802 0.0325 266.62);
-  --border: oklch(0.2795 0.0368 260.03);
-  --input: oklch(0.2795 0.0368 260.03);
-  --ring: oklch(0.7845 0.1325 181.91);
+  --background: oklch(0.1448 0.0000 89.88);
+  --foreground: oklch(0.9653 0.0102 81.80);
+  --card: oklch(0.1957 0.0000 89.88);
+  --coral: oklch(0.7489 0.1215 33.75);
+  --secondary: oklch(0.2850 0.0000 89.88);
+  --muted: oklch(0.2850 0.0000 89.88);
+  --muted-foreground: oklch(0.7657 0.0156 80.70);
+  --accent: oklch(0.2850 0.0000 89.88);
+  --destructive-foreground: oklch(0.1448 0.0000 89.88);
+  --border: oklch(0.2850 0.0000 89.88);
+  --input: oklch(0.2850 0.0000 89.88);
+  --ring: var(--primary);
 }
 
 @layer base {

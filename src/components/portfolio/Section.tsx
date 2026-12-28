@@ -45,7 +45,7 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-border">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">{label}</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-coral">{label}</p>
           <h2
             id={`${id}-title`}
             className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
@@ -62,7 +62,7 @@ export function Section({
 /** Small monospace label for a technology or skill. */
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground">
+    <li className="rounded-md bg-primary px-2.5 py-1 font-mono text-xs text-primary-foreground">
       {children}
     </li>
   );
