@@ -3,7 +3,7 @@
  *
  * Anything set to `null` (or an empty list) is simply left out of the page,
  * so fill those in when you have them:
- *   - profile.github, certifications, project links
+ *   - certifications, project links
  */
 
 import resumeAsset from "@/assets/resume.pdf.asset.json";
@@ -28,7 +28,7 @@ export const profile = {
   location: "India",
   email: "a.asmithaajithakumari@gmail.com",
   linkedin: "https://www.linkedin.com/in/asmithaajithakumari" as string | null,
-  github: null as string | null,
+  github: "https://github.com/asmiee47" as string | null,
   resumeUrl: resumeAsset.url as string | null,
 };
 
