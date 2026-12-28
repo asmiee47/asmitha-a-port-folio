@@ -3,9 +3,10 @@
  *
  * Anything set to `null` (or an empty list) is simply left out of the page,
  * so fill those in when you have them:
- *   - certifications, project links, profile.photo
+ *   - certifications, project links
  */
 
+import portraitAsset from "@/assets/asmitha_portrait.jpg.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export type Project = {
@@ -34,7 +35,12 @@ export const profile = {
    * Portrait shown in the hero arch. `cutout: true` means the background is already
    * removed, so the head may rise above the arch; `false` crops the photo inside the arch.
    */
-  photo: null as { url: string; width: number; height: number; cutout: boolean } | null,
+  photo: { url: portraitAsset.url, width: 880, height: 1100, cutout: false } as {
+    url: string;
+    width: number;
+    height: number;
+    cutout: boolean;
+  } | null,
   /** Large outlined word that slides behind the hero. Set to null to remove it. */
   backdropWord: "Developer" as string | null,
 };
