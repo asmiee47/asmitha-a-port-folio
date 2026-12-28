@@ -67,7 +67,7 @@ export function Section({
 /** Small monospace label for a technology or skill. */
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-md bg-primary px-2.5 py-1 font-mono text-xs text-primary-foreground">
+    <li className="rounded-md border border-primary px-2.5 py-1 font-mono text-xs text-foreground">
       {children}
     </li>
   );
