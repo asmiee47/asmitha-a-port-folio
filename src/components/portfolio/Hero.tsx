@@ -9,10 +9,8 @@ import { Magnetic } from "./Magnetic";
 import { getGsap, hasMouse, motionAllowed } from "./motion";
 import { SocialLinks } from "./SocialLinks";
 
-/** Where each floating chip sits: around the arch edges, clear of the face. */
-const chipPositions = ["-left-2 top-[52%]", "-right-2 top-[40%]", "left-[6%] bottom-[9%]"];
-
-const archShape = "absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full";
+/** Where each floating chip sits: beside the photo, clear of the face. */
+const chipPositions = ["left-[3%] top-[50%]", "right-[1%] top-[36%]", "left-[9%] bottom-[12%]"];
 
 function HeroVisual() {
   const { photo } = profile;
@@ -23,25 +21,10 @@ function HeroVisual() {
       <div data-depth="-5" className="absolute inset-0" aria-hidden="true">
         <div
           data-hero="arch"
-          className={cn(archShape, "hero-intro translate-x-3 -translate-y-3 border border-foreground")}
+          className="hero-intro absolute -inset-x-[30%] -top-[22%] h-[105%] rounded-full bg-[radial-gradient(closest-side,rgb(244_99_58/0.15),transparent)] dark:bg-[radial-gradient(closest-side,rgb(244_99_58/0.25),transparent)]"
         />
       </div>
-      <div data-depth="6" className="absolute inset-0">
-        <div data-hero="arch" className={cn(archShape, "hero-intro overflow-hidden bg-primary")}>
-          {photo && !photo.cutout && (
-            <img
-              data-hero="photo"
-              src={photo.url}
-              alt={`Portrait of ${profile.name}`}
-              width={photo.width}
-              height={photo.height}
-              fetchPriority="high"
-              className="hero-intro size-full object-cover object-top"
-            />
-          )}
-        </div>
-      </div>
-      {photo && photo.cutout && (
+      {photo && (
         <div data-depth="10" className="absolute inset-0">
           <img
             data-hero="photo"
@@ -50,14 +33,13 @@ function HeroVisual() {
             width={photo.width}
             height={photo.height}
             fetchPriority="high"
-            className="hero-intro absolute inset-0 size-full object-contain object-bottom"
+            className={cn(
+              "hero-intro absolute inset-0 size-full object-bottom [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]",
+              photo.cutout ? "object-contain" : "rounded-3xl object-cover",
+            )}
           />
         </div>
       )}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-4 h-1/3 bg-linear-to-t from-background to-transparent"
-      />
 
       {heroChips.length > 0 && (
         <div data-depth="15" className="absolute inset-0">
@@ -81,7 +63,7 @@ function HeroVisual() {
       <div data-depth="12" className="absolute inset-0" aria-hidden="true">
         <div
           data-hero="float"
-          className="hero-intro absolute -right-3 bottom-[4%] size-24 rounded-full border border-foreground/20 bg-background/55 text-foreground shadow-lg backdrop-blur-md sm:size-28"
+          className="hero-intro absolute right-0 bottom-[6%] size-24 rounded-full border border-foreground/20 bg-background/55 text-foreground shadow-lg backdrop-blur-md sm:size-28"
         >
           <svg data-hero="badge-spin" viewBox="0 0 120 120" className="size-full">
             <defs>

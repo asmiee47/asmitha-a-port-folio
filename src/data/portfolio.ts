@@ -32,8 +32,8 @@ export const profile = {
   github: "https://github.com/asmiee47" as string | null,
   resumeUrl: resumeAsset.url as string | null,
   /**
-   * Portrait shown in the hero arch. `cutout: true` means the background is already
-   * removed, so the head may rise above the arch; `false` crops the photo inside the arch.
+   * Portrait shown in the hero. `cutout: true` means the background is already
+   * removed and the photo stands on the page background; `false` shows it as a rounded photo.
    */
   photo: { url: portraitAsset.url, width: 880, height: 1100, cutout: true } as {
     url: string;
@@ -45,7 +45,7 @@ export const profile = {
   backdropWord: "Developer" as string | null,
 };
 
-/** Small floating labels around the hero arch (the first three are shown). */
+/** Small floating labels around the hero photo (the first three are shown). */
 export const heroChips = [".NET", "C#", "React"];
 
 export const site = {
