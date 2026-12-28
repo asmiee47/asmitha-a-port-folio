@@ -17,7 +17,7 @@ function HeroVisual() {
   const badgeText = `${profile.role} • `.toUpperCase();
 
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] sm:max-w-sm md:max-w-none">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-[19rem] sm:max-w-sm lg:max-w-none">
       <div data-depth="-5" className="absolute inset-0" aria-hidden="true">
         <div
           data-hero="arch"
@@ -167,15 +167,8 @@ export function Hero() {
     };
   }, []);
 
-  // --hero-word is the backdrop word's size; from md up the text column keeps that much
-  // room below itself so the word never runs behind the text.
   return (
-    <section
-      ref={root}
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden [--hero-word:clamp(4.5rem,21vw,15rem)]"
-    >
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
       {profile.backdropWord && (
         <div
           aria-hidden="true"
@@ -183,15 +176,15 @@ export function Hero() {
         >
           <span
             data-hero="backdrop"
-            className="text-outline block translate-x-[6%] whitespace-nowrap font-display text-[length:var(--hero-word)] uppercase leading-[0.8]"
+            className="text-outline block translate-x-[6%] whitespace-nowrap font-display text-[clamp(8rem,27vw,26rem)] uppercase leading-[0.8]"
           >
             {profile.backdropWord}
           </span>
         </div>
       )}
 
-      <div className="relative mx-auto grid max-w-5xl items-center gap-8 px-5 pb-16 pt-12 sm:px-8 md:grid-cols-[1.25fr_0.75fr] md:items-end md:gap-8 md:pb-8 md:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
-        <div className="min-w-0 md:pb-[calc(var(--hero-word)*0.8+2.5rem)]">
+      <div className="relative mx-auto grid max-w-5xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 md:pb-28 md:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+        <div className="min-w-0">
           <p data-hero="fade" className="hero-intro font-mono text-sm text-brand">
             {profile.role} <span aria-hidden="true">/</span> {profile.focus}
           </p>
