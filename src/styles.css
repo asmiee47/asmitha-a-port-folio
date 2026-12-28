@@ -34,6 +34,7 @@
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Bebas Neue", "Inter", ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -60,64 +61,65 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-coral: var(--coral);
-  --color-ink: var(--ink);
-  --color-ink-foreground: var(--ink-foreground);
-  --color-ink-link: var(--ink-link);
+  --color-brand: var(--brand);
+  --color-dot: var(--dot);
   --color-ring-offset-background: var(--background);
 }
 
 /*
- * Palette. Aqua (--primary) is a fill only: buttons, tags, markers, always with
- * --primary-foreground (#0A0A0A) text. Coral (--coral) is for links, small labels
- * and hover states. Dark fills use --ink with --ink-foreground text and --ink-link links.
+ * Palette. Orange (--primary, #FF6A39) is a fill and a large-display colour: buttons, tags,
+ * markers, the hero arch, always with --primary-foreground (#0A0A0A) text on top.
+ * --brand is orange for small text (labels, links, hovers): #C2410C on white, #FF6A39 on black.
+ * --dot is the cursor dot grid (#6B6B6B).
  *
- * Light: bg #FAF6EF, surface #FFFFFF, text #0A0A0A, muted #4A4A4A,
- *        primary #85CED1, coral #A8432C, border #E8E0D2
+ * Light: bg #FFFFFF, surface #F7F7F5, text #0A0A0A, muted #525252, border #E5E5E5
  */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.9743 0.0102 81.80);
-  --foreground: oklch(0.1448 0.0000 89.88);
-  --card: oklch(1 0 0);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.1448 0 0);
+  --card: oklch(0.9756 0.0026 106.45);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.8047 0.0729 199.12);
-  --primary-foreground: oklch(0.1448 0.0000 89.88);
-  --coral: oklch(0.5156 0.1384 34.28);
-  --ink: oklch(0.1448 0.0000 89.88);
-  --ink-foreground: oklch(0.9653 0.0102 81.80);
-  --ink-link: oklch(0.7489 0.1215 33.75);
-  --secondary: oklch(0.9092 0.0207 81.78);
+  --primary: oklch(0.7036 0.1925 38.04);
+  --primary-foreground: oklch(0.1448 0 0);
+  --brand: oklch(0.5534 0.1739 38.4);
+  --dot: oklch(0.5278 0 0);
+  --secondary: oklch(0.9219 0 0);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.9092 0.0207 81.78);
-  --muted-foreground: oklch(0.4091 0.0000 89.88);
-  --accent: oklch(0.9092 0.0207 81.78);
+  --muted: oklch(0.9219 0 0);
+  --muted-foreground: oklch(0.4386 0 0);
+  --accent: oklch(0.9219 0 0);
   --accent-foreground: var(--foreground);
-  --destructive: var(--coral);
+  --destructive: var(--brand);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9092 0.0207 81.78);
-  --input: oklch(0.9092 0.0207 81.78);
+  --border: oklch(0.9219 0 0);
+  --input: oklch(0.9219 0 0);
   --ring: var(--foreground);
 }
 
-/* Dark: bg #0A0A0A, surface #151515, text #F7F3EC, muted #B8B2A8,
-         primary #85CED1, coral #F0907A, border #2A2A2A */
+/* Dark (default): bg #000000, surface #111111, text #FFFFFF, muted #A3A3A3, border #262626 */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.1448 0.0000 89.88);
-  --foreground: oklch(0.9653 0.0102 81.80);
-  --card: oklch(0.1957 0.0000 89.88);
-  --coral: oklch(0.7489 0.1215 33.75);
-  --secondary: oklch(0.2850 0.0000 89.88);
-  --muted: oklch(0.2850 0.0000 89.88);
-  --muted-foreground: oklch(0.7657 0.0156 80.70);
-  --accent: oklch(0.2850 0.0000 89.88);
-  --destructive-foreground: oklch(0.1448 0.0000 89.88);
-  --border: oklch(0.2850 0.0000 89.88);
-  --input: oklch(0.2850 0.0000 89.88);
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.1776 0 0);
+  --brand: oklch(0.7036 0.1925 38.04);
+  --secondary: oklch(0.2686 0 0);
+  --muted: oklch(0.2686 0 0);
+  --muted-foreground: oklch(0.7155 0 0);
+  --accent: oklch(0.2686 0 0);
+  --destructive-foreground: oklch(0.1448 0 0);
+  --border: oklch(0.2686 0 0);
+  --input: oklch(0.2686 0 0);
   --ring: var(--primary);
+}
+
+/* Hollow display lettering: only the outline of each letter is drawn. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--foreground) 20%, transparent);
 }
 
 @layer base {
@@ -142,23 +144,15 @@
   }
 }
 
-/* Fade-in on scroll. Only hides content once the page script has run (.js),
-   and only for visitors who have not asked for reduced motion. */
+/* Entrance animations (GSAP). Content is hidden up front only once the page script
+   has run (.js) and only for visitors who have not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
-  .js .reveal {
+  .js .reveal,
+  .js .hero-intro {
     opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
-  }
-
-  .js .reveal.is-visible {
-    opacity: 1;
-    transform: none;
   }
 }

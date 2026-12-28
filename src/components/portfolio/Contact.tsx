@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon } from "./icons";
 import { Reveal, Section } from "./Section";
 
 const rowLinkClass =
-  "inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-coral sm:text-base";
+  "inline-flex min-w-0 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-brand sm:text-base";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);

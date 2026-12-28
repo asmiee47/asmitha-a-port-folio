@@ -20,7 +20,7 @@ export function SocialLinks() {
             target="_blank"
             rel="noreferrer"
             aria-label={`${profile.name} on ${label}`}
-            className="flex size-10 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-coral hover:text-coral"
+            className="flex size-10 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-brand hover:text-brand"
           >
             <Icon className="size-5" />
           </a>

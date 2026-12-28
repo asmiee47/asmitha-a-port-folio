@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { GithubIcon } from "./icons";
 import { Reveal, Section, TagList } from "./Section";
 
-const labelClass = "font-mono text-xs uppercase tracking-wider text-coral";
+const labelClass = "font-mono text-xs uppercase tracking-wider text-brand";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
@@ -48,7 +48,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-coral hover:underline"
+                className="inline-flex items-center gap-1.5 text-brand hover:underline"
               >
                 <GithubIcon className="size-4" />
                 Code
@@ -59,7 +59,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.live}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-coral hover:underline"
+                className="inline-flex items-center gap-1.5 text-brand hover:underline"
               >
                 <ExternalLink className="size-4" aria-hidden="true" />
                 Live site

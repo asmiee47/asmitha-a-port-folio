@@ -3,7 +3,7 @@
  *
  * Anything set to `null` (or an empty list) is simply left out of the page,
  * so fill those in when you have them:
- *   - certifications, project links
+ *   - certifications, project links, profile.photo
  */
 
 import resumeAsset from "@/assets/resume.pdf.asset.json";
@@ -30,7 +30,17 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/asmithaajithakumari" as string | null,
   github: "https://github.com/asmiee47" as string | null,
   resumeUrl: resumeAsset.url as string | null,
+  /**
+   * Portrait shown in the hero arch. `cutout: true` means the background is already
+   * removed, so the head may rise above the arch; `false` crops the photo inside the arch.
+   */
+  photo: null as { url: string; width: number; height: number; cutout: boolean } | null,
+  /** Large outlined word that slides behind the hero. Set to null to remove it. */
+  backdropWord: "Developer" as string | null,
 };
+
+/** Small floating labels around the hero arch (the first three are shown). */
+export const heroChips = [".NET", "C#", "React"];
 
 export const site = {
   title: "Asmitha A — Full Stack Developer (.NET, React)",

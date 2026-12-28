@@ -33,3 +33,4 @@ use the editor.
 
 - All portfolio content (text, links, skills, projects) lives in `src/data/portfolio.ts`; components in `src/components/portfolio/` only render it. Why: the owner edits content in one file.
 - Optional content is `null` or an empty list in the data file and the component leaves the element out. Why: nothing on the page may be a placeholder or invented.
+- Animation uses GSAP and ScrollTrigger, obtained through `getGsap()` in `src/components/portfolio/motion.ts` inside effects; every effect checks `motionAllowed()` and cursor effects also `hasMouse()`. Why: one registration point, and reduced-motion and touch visitors get a static page.

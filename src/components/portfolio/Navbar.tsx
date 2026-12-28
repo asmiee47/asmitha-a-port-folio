@@ -4,6 +4,7 @@ import { Download, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navLinks, profile } from "@/data/portfolio";
 
+import { Magnetic } from "./Magnetic";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -22,7 +23,7 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-coral"
+                  className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-brand"
                 >
                   {link.label}
                 </a>
@@ -34,12 +35,14 @@ export function Navbar() {
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
           {profile.resumeUrl && (
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <a href={profile.resumeUrl} download>
-                <Download aria-hidden="true" />
-                Download Resume
-              </a>
-            </Button>
+            <Magnetic className="hidden sm:inline-flex">
+              <Button asChild size="sm">
+                <a href={profile.resumeUrl} download>
+                  <Download aria-hidden="true" />
+                  Download Resume
+                </a>
+              </Button>
+            </Magnetic>
           )}
           <Button
             variant="ghost"
@@ -67,7 +70,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-2 py-3 text-sm text-muted-foreground transition-colors hover:text-coral"
+                  className="block rounded-md px-2 py-3 text-sm text-muted-foreground transition-colors hover:text-brand"
                 >
                   {link.label}
                 </a>
